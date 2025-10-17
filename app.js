@@ -4,14 +4,15 @@ const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const productsController = require('./controllers/productController')
+const productsController = require('./controllers/productController');
+require("dotenv").config();
 
 app.use(cors());
 app.use(express.json());
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const dir = "./uploads";
